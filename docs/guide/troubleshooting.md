@@ -43,6 +43,8 @@ Show the test pop-up (your camera, live) without touching the TV, optionally aft
 adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --el delay_ms 0
 ```
 
+Add `--es look ring` (or `motion`, `person`) to see the small card that shows while the video connects.
+
 The app keeps a short log of doorbell events, connection changes and how long each pop-up took:
 
 ```

@@ -35,6 +35,8 @@ object PopupController {
     private const val TAG = "PopupController"
     /** Shape of the E340's picture (1600x2200), used until the real size is known. */
     private const val DEFAULT_ASPECT = 1600f / 2200f
+    /** How long the test pop-up shows its "connecting" card when there's no camera. */
+    private const val TEST_CARD_MS = 3_000L
 
     private val main = Handler(Looper.getMainLooper())
     private var overlay: View? = null
@@ -194,7 +196,15 @@ object PopupController {
             }
         }
 
-        val view = buildView(app, event, label)
+        val cardGravity = if (style.mode == Settings.PopupMode.PIP) {
+            when (style.corner) {
+                Settings.Corner.TOP_LEFT, Settings.Corner.TOP_RIGHT -> Gravity.TOP
+                Settings.Corner.BOTTOM_LEFT, Settings.Corner.BOTTOM_RIGHT -> Gravity.BOTTOM
+            }
+        } else {
+            Gravity.CENTER
+        }
+        val view = buildView(app, event, label, cardGravity)
         view.addOnAttachStateChangeListener(object : View.OnAttachStateChangeListener {
             override fun onViewAttachedToWindow(v: View) = Unit
             override fun onViewDetachedFromWindow(v: View) {
@@ -207,15 +217,18 @@ object PopupController {
         if (settings.backCloses) view.requestFocus()
     }
 
-    private fun buildView(ctx: Context, event: DoorbellEvent, label: String?): PopupView {
+    private fun buildView(ctx: Context, event: DoorbellEvent, label: String?, cardGravity: Int = Gravity.CENTER): PopupView {
         lateinit var view: PopupView
-        view = PopupView(ctx, label, onSurface = { surface -> startVideo(ctx, event, view, surface) }, onClose = { closedByUser() })
+        view = PopupView(ctx, label, event.looksLike ?: event.type, event.deviceName, cardGravity, onSurface = { surface -> startVideo(ctx, event, view, surface) }, onClose = { closedByUser() })
         return view
     }
 
     private fun startVideo(ctx: Context, event: DoorbellEvent, view: PopupView, surface: Surface) {
         if (event.type == EventType.TEST) {
-            view.showMessage(ctx.getString(R.string.popup_test_no_video))
+            // No camera to connect to: show the "connecting" card briefly, then the message.
+            main.postDelayed({
+                if (current === event) view.showMessage(ctx.getString(R.string.popup_test_no_video))
+            }, TEST_CARD_MS)
             return
         }
         val audio = when ((style ?: Settings(ctx).style(asleep = false)).audio) {
@@ -227,7 +240,7 @@ object PopupController {
         val sink = LiveSink(event.deviceSerial, surface, view, audio)
         live = sink
         EufyConnection.startLivestream(event.deviceSerial, sink)
-        // Say so if the camera never sends video, rather than "Connecting…" forever.
+        // Say so if the camera never sends video, rather than showing the card forever.
         main.postDelayed({
             if (live === sink && !sink.started) view.showMessage(ctx.getString(R.string.popup_no_video))
         }, 12_000L)

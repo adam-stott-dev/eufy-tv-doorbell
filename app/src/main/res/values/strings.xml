@@ -13,7 +13,13 @@
     <string name="event_test">Test pop-up</string>
     <string name="test_in_15">Test pop-up in 15 seconds. Start the screensaver or open another app to try it.</string>
 
-    <string name="popup_connecting">Connecting…</string>
+    <!-- The small card shown while the live video connects -->
+    <string name="popup_card_ring">Ringing</string>
+    <string name="popup_card_motion">Motion</string>
+    <string name="popup_card_person">Person</string>
+    <string name="popup_card_live">Live view</string>
+    <string name="popup_card_test">Test pop-up</string>
+    <string name="popup_card_connecting">%1$s, connecting…</string>
     <string name="popup_not_signed_in">Sign in to Eufy in the app to see live video</string>
     <string name="event_live">Live view</string>
     <string name="popup_no_video">The camera didn\'t send any video. Its HomeBase may be busy or out of reach; try again in a moment.</string>

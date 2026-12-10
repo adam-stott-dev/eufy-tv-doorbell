@@ -58,6 +58,12 @@ For another camera, add `--es live <camera serial>`:
 adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --es live <camera serial>
 ```
 
+While the live video connects, the pop-up first shows a small card saying what happened ("Ringing" with a bell, "Motion", "Person"). To see a particular card in a test, add `--es look ring` (or `motion`, `person`):
+
+```
+adb shell am broadcast -a io.github.adamstottdev.eufytv.TEST_POPUP -n io.github.adamstottdev.eufytv/.service.TestTriggerReceiver --es look ring
+```
+
 ## How it works
 
 Eufy has no official API. The app embeds the open-source [eufy-security-client](https://github.com/bropat/eufy-security-client) library, running on a Node.js runtime built into the APK ([aosp-node-runtime](https://github.com/fellow99/aosp-node-runtime)), to sign in, receive ring and motion events, and open the livestream from your HomeBase. The video and sound are decoded natively on the TV. The connection code is in [`bridge/`](bridge/).
