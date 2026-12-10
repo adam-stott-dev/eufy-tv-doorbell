@@ -68,6 +68,16 @@ Used when the TV is on, including while the screensaver is showing.
 | Show a test pop-up | Shows your camera live, with your current settings. |
 | Show a test pop-up in 15 seconds | Time to open another app, start the screensaver or put the TV to sleep first. |
 
+## Updates
+
+| Setting | Default | What it does |
+|---|---|---|
+| Check for updates every day | On | Looks for a new version once a day. When there is one, it downloads in the background and a short message appears at the bottom of the screen. The message never covers a doorbell pop-up and waits outside quiet hours. |
+| Check for updates now | | Checks straight away and shows the result. |
+| Allow installing updates | | Android needs your OK, once, for the app to install its own updates. See [Install](install.md). |
+
+When a new version is ready, opening the app shows **Update available** with what's new. Choose **Update now**, then confirm on Android's install screen. Your sign-in and settings are kept. **Later** asks again next time you open the app, and **Skip this version** waits for the one after.
+
 ## Advanced
 
 | Setting | Default | What it does |
@@ -76,4 +86,4 @@ Used when the TV is on, including while the screensaver is showing.
 | Remind me on screen when something is wrong | Every 30 minutes | How often a problem message repeats until it's fixed. |
 | Stay connected while the TV sleeps | On | Faster pop-ups after standby, for a little more power. |
 
-**Version** at the bottom of the main screen shows the installed version. Compare it with the [latest release](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases/latest).
+**Version** at the bottom of the main screen shows the installed version, and says when a newer one is available.

@@ -10,6 +10,8 @@ dependencyResolutionManagement {
     repositories {
         google()
         mavenCentral()
+        // The in-app updater library, built from its GitHub tags.
+        maven("https://jitpack.io") { content { includeGroup("com.github.adam-stott-dev") } }
     }
 }
 rootProject.name = "eufy-tv-doorbell"

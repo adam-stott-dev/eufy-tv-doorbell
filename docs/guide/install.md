@@ -74,7 +74,15 @@ The app starts by itself when the TV turns on, so you only need to open it again
 
 ## Updating
 
-New versions appear on this website and on [GitHub Releases](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases). Install over the top with `adb install -r` or Downloader. Your sign-in and settings are kept.
+The app checks for a new version once a day and offers it on screen (see [Settings](settings.md#updates)). Android asks you to confirm each update. Your sign-in and settings are kept.
+
+The first time, Android needs your OK for the app to install updates. Select **Update now** or **Settings > Updates > Allow installing updates** and allow the app under unknown sources. If your TV has no screen for that, run this once from a computer:
+
+```
+adb shell appops set io.github.adamstottdev.eufytv REQUEST_INSTALL_PACKAGES allow
+```
+
+You can also update by hand: new versions appear on this website and on [GitHub Releases](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases). Install over the top with `adb install -r` or Downloader.
 
 ## Uninstalling
 

@@ -233,6 +233,22 @@
         </PreferenceScreen>
 
         <PreferenceScreen
+            app:key="screen_updates"
+            app:title="Updates"
+            app:summary="Check for a new version"
+            app:iconSpaceReserved="false">
+            <SwitchPreferenceCompat
+                app:key="updates_auto"
+                app:defaultValue="true"
+                app:persistent="false"
+                app:title="Check for updates every day"
+                app:summary="A short message appears when a new version is ready. Never over a doorbell pop-up."
+                app:iconSpaceReserved="false" />
+            <Preference app:key="updates_check" app:title="Check for updates now" app:iconSpaceReserved="false" />
+            <Preference app:key="updates_permission" app:title="Allow installing updates" app:iconSpaceReserved="false" />
+        </PreferenceScreen>
+
+        <PreferenceScreen
             app:key="screen_advanced"
             app:title="Advanced"
             app:iconSpaceReserved="false">

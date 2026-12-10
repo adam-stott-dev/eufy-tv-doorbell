@@ -21,6 +21,7 @@ import io.github.adamstottdev.eufytv.eufy.EventType
 import io.github.adamstottdev.eufytv.eufy.LiveStreamSink
 import io.github.adamstottdev.eufytv.service.SleepService
 import io.github.adamstottdev.eufytv.settings.Settings
+import io.github.adamstottdev.updater.AppUpdater
 import java.text.DateFormat
 import java.util.Date
 
@@ -55,11 +56,15 @@ object PopupController {
 
     fun isShowing(serial: String) = current?.deviceSerial == serial
 
+    /** True while any pop-up is on screen. */
+    val isActive get() = current != null
+
     /** Shows the pop-up for [event]; [durationOverrideMs] replaces the user's duration (used by tests). */
     fun show(context: Context, event: DoorbellEvent, durationOverrideMs: Long? = null) = main.post {
         val app = context.applicationContext
         val settings = Settings(app)
         appContext = app
+        AppUpdater.dismissPrompts() // the doorbell comes first
         hide(replacing = true)
         val asleep = !(app.getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive
         if (asleep && !settings.wakeScreen) {

@@ -6,6 +6,7 @@ import android.net.Uri
 import android.os.Bundle
 import android.os.PowerManager
 import android.provider.Settings as AndroidSettings
+import android.text.format.DateUtils
 import android.widget.Toast
 import androidx.preference.ListPreference
 import androidx.preference.Preference
@@ -20,6 +21,7 @@ import io.github.adamstottdev.eufytv.eufy.EufyConnection
 import io.github.adamstottdev.eufytv.service.DoorbellService
 import io.github.adamstottdev.eufytv.service.ProblemAlerts
 import io.github.adamstottdev.eufytv.service.SleepService
+import io.github.adamstottdev.updater.AppUpdater
 
 class SettingsFragment : PreferenceFragmentCompat() {
     companion object {
@@ -102,7 +104,23 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
             true
         }
-        findPreference<Preference>("version")?.summary = BuildConfig.VERSION_NAME
+        findPreference<SwitchPreferenceCompat>("updates_auto")?.apply {
+            isChecked = AppUpdater.isAutoCheckEnabled(requireContext())
+            setOnPreferenceChangeListener { _, on ->
+                AppUpdater.setAutoCheckEnabled(requireContext(), on == true)
+                true
+            }
+        }
+        findPreference<Preference>("updates_check")?.setOnPreferenceClickListener {
+            AppUpdater.checkNow(requireContext())
+            true
+        }
+        findPreference<Preference>("updates_permission")?.setOnPreferenceClickListener {
+            if (!AppUpdater.canInstall(requireContext()) && !AppUpdater.openInstallPermissionScreen(requireContext())) {
+                Toast.makeText(requireContext(), R.string.updates_permission_adb, Toast.LENGTH_LONG).show()
+            }
+            true
+        }
     }
 
     /** Size and position only matter for picture-in-picture. */
@@ -146,6 +164,29 @@ class SettingsFragment : PreferenceFragmentCompat() {
         }
 
         refreshAccount()
+        refreshUpdates()
+    }
+
+    private fun refreshUpdates() {
+        val ctx = context ?: return
+        val available = AppUpdater.availableUpdate(ctx)
+        findPreference<Preference>("version")?.summary =
+            if (available != null) getString(R.string.version_update_available, BuildConfig.VERSION_NAME, available.version)
+            else BuildConfig.VERSION_NAME
+        val last = AppUpdater.lastCheckTime(ctx)
+        val error = AppUpdater.lastError(ctx)
+        findPreference<Preference>("updates_check")?.summary = when {
+            available != null -> getString(R.string.updates_available, available.version)
+            error != null -> getString(R.string.updates_failed, error)
+            last > 0 -> getString(
+                R.string.updates_last_checked,
+                DateUtils.getRelativeTimeSpanString(last, System.currentTimeMillis(), DateUtils.MINUTE_IN_MILLIS),
+            )
+            else -> getString(R.string.updates_never_checked)
+        }
+        findPreference<Preference>("updates_permission")?.summary =
+            if (AppUpdater.canInstall(ctx)) getString(R.string.updates_permission_ok)
+            else getString(R.string.updates_permission_missing, AppUpdater.adbGrantCommand(ctx))
     }
 
     private fun refreshAccount() {
