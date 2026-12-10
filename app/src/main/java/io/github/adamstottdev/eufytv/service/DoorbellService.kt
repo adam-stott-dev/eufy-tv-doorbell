@@ -62,7 +62,8 @@ class DoorbellService : Service() {
             ACTION_TEST -> {
                 val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 0L)
                 Log.i(TAG, "Test pop-up in ${delayMs / 1000} s")
-                handler.postDelayed({ router.onEvent(testEvent()) }, delayMs)
+                val look = lookOf(intent)
+                handler.postDelayed({ router.onEvent(testEvent().copy(looksLike = look)) }, delayMs)
             }
             ACTION_LIVE -> {
                 val serial = intent.getStringExtra(EXTRA_SERIAL)
@@ -71,7 +72,7 @@ class DoorbellService : Service() {
                 val delayMs = intent.getLongExtra(EXTRA_DELAY_MS, 0L)
                 if (serial != null) {
                     val name = EufyConnection.cameraName(serial) ?: serial
-                    handler.postDelayed({ router.onEvent(DoorbellEvent(serial, name, EventType.LIVE)) }, delayMs)
+                    handler.postDelayed({ router.onEvent(DoorbellEvent(serial, name, EventType.LIVE, looksLike = lookOf(intent))) }, delayMs)
                 } else {
                     Log.w(TAG, "No camera for live view (not signed in?)")
                 }
@@ -93,6 +94,14 @@ class DoorbellService : Service() {
     }
 
     override fun onBind(intent: Intent?): IBinder? = null
+
+    /** The kind of event a test pop-up's "connecting" card should look like, if asked for. */
+    private fun lookOf(intent: Intent): EventType? = when (intent.getStringExtra(EXTRA_LOOK)?.lowercase()) {
+        "ring" -> EventType.RING
+        "motion" -> EventType.MOTION
+        "person" -> EventType.PERSON
+        else -> null
+    }
 
     /** The chosen camera's live view, or an empty test pop-up before signing in. */
     private fun testEvent(): DoorbellEvent {
@@ -154,15 +163,17 @@ class DoorbellService : Service() {
         const val ACTION_LIVE = "io.github.adamstottdev.eufytv.LIVE_VIEW"
         const val EXTRA_DELAY_MS = "delay_ms"
         const val EXTRA_SERIAL = "serial"
+        const val EXTRA_LOOK = "look"
 
         @Volatile var status: String = "stopped"
             private set
 
-        fun start(context: Context, action: String? = null, delayMs: Long = 0, serial: String? = null) {
+        fun start(context: Context, action: String? = null, delayMs: Long = 0, serial: String? = null, look: String? = null) {
             val intent = Intent(context, DoorbellService::class.java)
                 .setAction(action)
                 .putExtra(EXTRA_DELAY_MS, delayMs)
             if (serial != null) intent.putExtra(EXTRA_SERIAL, serial)
+            if (look != null) intent.putExtra(EXTRA_LOOK, look)
             context.startForegroundService(intent)
         }
 

@@ -8,6 +8,8 @@ data class DoorbellEvent(
     val deviceName: String,
     val type: EventType,
     val timeMillis: Long = System.currentTimeMillis(),
+    /** Test pop-ups only: show the "connecting" card of this kind of event instead. */
+    val looksLike: EventType? = null,
 )
 
 /** A camera or doorbell on the user's Eufy account. */
