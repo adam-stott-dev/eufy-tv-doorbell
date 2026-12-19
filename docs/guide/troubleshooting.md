@@ -15,7 +15,7 @@ When something stops the pop-ups working, a red message appears on screen and re
 | Eufy signed you out | Open the app and select **Eufy account** to sign in again. |
 | Eufy needs you to sign in again | Open the app and finish signing in, usually with a code Eufy emailed you. |
 | Can't connect to Eufy | Check the TV's internet connection. The app keeps trying by itself. |
-| Isn't receiving doorbell events | Usually clears by itself. If it doesn't, sign out and in again. |
+| Isn't receiving doorbell events | The app restarts the event connection by itself after a few minutes, then less often. If the message keeps coming back for hours, sign out and in again. |
 | Isn't allowed to show over other apps | Run the `appops` command in [Install](install.md#3-let-it-show-over-other-apps). |
 
 ## The pop-up is late or missing after the TV has been asleep

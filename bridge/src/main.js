@@ -66,6 +66,19 @@ let retryTimer = null;
 let retryDelayMs = 30_000;
 let live = null; // { serial, video, audio }
 
+// Push notifications (how Eufy delivers rings and motion). The library reports
+// "push connect" only once Eufy accepts the push token, but never retries if the
+// token registration fails or a token renewal fails, and its socket reconnect
+// backs off to 10+ minutes. So we track push ourselves and restart it if it
+// stays down.
+let pushUp = false;
+let pushDownSince = Date.now();
+let pushRestartAfterMs = 0;
+let pushTimer = null;
+const PUSH_CHECK_MS = 60_000;
+const PUSH_FIRST_RESTART_MS = 3 * 60_000;
+const PUSH_MAX_RESTART_MS = 30 * 60_000;
+
 // ------------------------------------------------------------------ socket
 
 function send(obj) {
@@ -171,6 +184,7 @@ async function handle(msg) {
 async function login() {
     clearTimeout(retryTimer);
     setState("connecting");
+    setPush(false);
     if (eufy) {
         const old = eufy;
         eufy = null;
@@ -240,7 +254,11 @@ function wire(e) {
     e.on("connect", () => {
         retryDelayMs = 30_000;
         clearTimeout(retryTimer);
-        setState("connected", { push: e.isPushConnected() });
+        // The library starts push just after this event; if push survived a
+        // reconnect it sends no new "push connect", so report what we know.
+        if (!e.isPushConnected()) setPush(false);
+        setState("connected", { push: pushUp });
+        startPushWatchdog();
         // Stations and devices load just after login.
         setTimeout(() => sendDevices().catch(() => {}), 3000);
     });
@@ -251,8 +269,11 @@ function wire(e) {
             scheduleRetry();
         }
     });
-    e.on("push connect", () => send({ ev: "push", connected: true }));
-    e.on("push close", () => send({ ev: "push", connected: false }));
+    e.on("push connect", () => {
+        pushRestartAfterMs = PUSH_FIRST_RESTART_MS;
+        setPush(true);
+    });
+    e.on("push close", () => setPush(false));
     // How long Eufy's cloud took to deliver each push (its event_time is when the camera saw it).
     e.on("push message", (m) => {
         const t = Number(m && m.event_time);
@@ -270,6 +291,40 @@ function wire(e) {
 
     e.on("station livestream start", onLiveStart);
     e.on("station livestream stop", (s, d) => endLive(d.getSerial(), "stopped"));
+}
+
+function setPush(up) {
+    if (up === pushUp) return;
+    pushUp = up;
+    if (!up) pushDownSince = Date.now();
+    send({ ev: "push", connected: up });
+}
+
+function startPushWatchdog() {
+    if (pushTimer) return;
+    pushRestartAfterMs = PUSH_FIRST_RESTART_MS;
+    pushTimer = setInterval(checkPush, PUSH_CHECK_MS);
+}
+
+/** Restarts push if it has been down too long, waiting longer after each try. */
+function checkPush() {
+    if (!eufy || state !== "connected" || pushUp) return;
+    const downMs = Date.now() - pushDownSince;
+    if (downMs < pushRestartAfterMs) return;
+    log("warn", `Push down for ${Math.round(downMs / 60_000)} min, restarting it`);
+    pushDownSince = Date.now();
+    pushRestartAfterMs = Math.min(pushRestartAfterMs * 2, PUSH_MAX_RESTART_MS);
+    try {
+        const ps = eufy.getPushService();
+        ps.close();
+        // close() leaves these set if the socket never logged in, and open()
+        // does nothing while either is true.
+        ps.connected = false;
+        ps.connecting = false;
+        eufy.registerPushNotifications(undefined, undefined).catch((e) => log("warn", `Push restart failed: ${e && e.message}`));
+    } catch (e) {
+        log("warn", `Push restart failed: ${e && e.message}`);
+    }
 }
 
 function event(device, type) {
@@ -354,6 +409,7 @@ let stopping = false;
 function shutdown(code) {
     if (stopping) return;
     stopping = true;
+    clearInterval(pushTimer);
     try { eufy && eufy.close(); } catch (_) { /* ignore */ }
     setTimeout(() => process.exit(code), 500);
 }
