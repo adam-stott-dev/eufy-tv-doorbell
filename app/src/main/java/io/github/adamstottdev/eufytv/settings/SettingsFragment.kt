@@ -104,10 +104,21 @@ class SettingsFragment : PreferenceFragmentCompat() {
             }
             true
         }
-        findPreference<SwitchPreferenceCompat>("updates_auto")?.apply {
-            isChecked = AppUpdater.isAutoCheckEnabled(requireContext())
-            setOnPreferenceChangeListener { _, on ->
-                AppUpdater.setAutoCheckEnabled(requireContext(), on == true)
+        findPreference<ListPreference>("updates_check_every")?.apply {
+            val ctx = requireContext()
+            value = if (!AppUpdater.isAutoCheckEnabled(ctx)) "0" else AppUpdater.checkIntervalHours(ctx).toString()
+            setOnPreferenceChangeListener { _, v ->
+                val hours = (v as String).toLong()
+                if (hours > 0) AppUpdater.setCheckIntervalHours(ctx, hours)
+                AppUpdater.setAutoCheckEnabled(ctx, hours > 0)
+                true
+            }
+        }
+        findPreference<ListPreference>("updates_remind")?.apply {
+            val ctx = requireContext()
+            value = AppUpdater.reminderIntervalHours(ctx).toString()
+            setOnPreferenceChangeListener { _, v ->
+                AppUpdater.setReminderIntervalHours(ctx, (v as String).toLong())
                 true
             }
         }

@@ -85,4 +85,28 @@
         <item>60</item>
         <item>0</item>
     </string-array>
+    <string-array name="update_check_names">
+        <item>Every 6 hours</item>
+        <item>Every day</item>
+        <item>Every week</item>
+        <item>Never (check by hand)</item>
+    </string-array>
+    <string-array name="update_check_values">
+        <item>6</item>
+        <item>24</item>
+        <item>168</item>
+        <item>0</item>
+    </string-array>
+    <string-array name="update_remind_names">
+        <item>Every day</item>
+        <item>Every 3 days</item>
+        <item>Every week</item>
+        <item>Only when I open the app</item>
+    </string-array>
+    <string-array name="update_remind_values">
+        <item>24</item>
+        <item>72</item>
+        <item>168</item>
+        <item>0</item>
+    </string-array>
 </resources>
