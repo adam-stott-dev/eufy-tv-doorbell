@@ -91,5 +91,5 @@ dependencies {
     implementation("androidx.appcompat:appcompat:1.7.0")
     implementation("androidx.preference:preference-ktx:1.2.1")
     // Checks GitHub releases for a new version and installs it. MIT licensed.
-    implementation("io.github.adam-stott-dev:android-app-auto-update:1.1.0")
+    implementation("io.github.adam-stott-dev:android-app-auto-update:1.1.1")
 }
