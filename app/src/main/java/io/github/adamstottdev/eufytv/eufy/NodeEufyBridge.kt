@@ -261,7 +261,9 @@ class NodeEufyBridge(private val context: Context) : EufyBridge {
             )
             "push" -> {
                 pushUp = m.optBoolean("connected")
-                Diag.i(TAG, "Eufy push ${if (pushUp) "connected" else "disconnected"}")
+                // "connected" means events can reach us: by cloud push or over a HomeBase link.
+                Diag.i(TAG, "Eufy events ${if (pushUp) "flowing" else "stopped"} " +
+                    "(push ${if (m.optBoolean("push")) "up" else "down"}, HomeBases connected: ${m.optInt("homebases")})")
                 if (lastState is BridgeState.Connected) emitState(BridgeState.Connected(pushUp))
             }
             "event" -> {
