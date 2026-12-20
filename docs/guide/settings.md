@@ -72,7 +72,8 @@ Used when the TV is on, including while the screensaver is showing.
 
 | Setting | Default | What it does |
 |---|---|---|
-| Check for updates every day | On | Looks for a new version once a day. When there is one, it downloads in the background and a short message appears at the bottom of the screen. The message never covers a doorbell pop-up and waits outside quiet hours. |
+| Check for updates | Every day | How often to look for a new version: every 6 hours, every day, every week, or never (use the button below). A new version downloads in the background. |
+| Remind me about a new version | Every day | How often a short message at the bottom of the screen says a new version is ready: every day, every 3 days, every week, or only when you open the app. It never covers a doorbell pop-up and waits outside quiet hours. |
 | Check for updates now | | Checks straight away and shows the result. |
 | Allow installing updates | | Android needs your OK, once, for the app to install its own updates. See [Install](install.md). |
 
