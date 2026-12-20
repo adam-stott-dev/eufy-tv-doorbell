@@ -86,4 +86,14 @@ Sign in to your Eufy account to see your camera here.</string>
     <string name="sleep_service_description">Puts the TV back to sleep after a doorbell pop-up woke it. It does not read anything on screen.</string>
     <string name="test_live">Shows %1$s live, with your current settings</string>
     <string name="test_signed_out">Sign in to see your camera. Until then it shows an empty pop-up.</string>
+
+    <!-- Updates -->
+    <string name="version_update_available">%1$s (version %2$s is available)</string>
+    <string name="updates_available">Version %1$s is available. Select to update.</string>
+    <string name="updates_failed">Last check failed: %1$s</string>
+    <string name="updates_last_checked">Up to date. Last checked %1$s.</string>
+    <string name="updates_never_checked">Not checked yet</string>
+    <string name="updates_permission_ok">Allowed</string>
+    <string name="updates_permission_missing">Not allowed yet. Select to open settings, or from a computer: %1$s</string>
+    <string name="updates_permission_adb">This TV has no settings screen for it. Use the adb command shown here from a computer.</string>
 </resources>
