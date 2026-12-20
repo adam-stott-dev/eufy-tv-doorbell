@@ -238,12 +238,23 @@
             app:title="Updates"
             app:summary="Check for a new version"
             app:iconSpaceReserved="false">
-            <SwitchPreferenceCompat
-                app:key="updates_auto"
-                app:defaultValue="true"
+            <ListPreference
+                app:key="updates_check_every"
+                app:defaultValue="24"
                 app:persistent="false"
-                app:title="Check for updates every day"
-                app:summary="A short message appears when a new version is ready. Never over a doorbell pop-up."
+                app:entries="@array/update_check_names"
+                app:entryValues="@array/update_check_values"
+                app:title="Check for updates"
+                app:useSimpleSummaryProvider="true"
+                app:iconSpaceReserved="false" />
+            <ListPreference
+                app:key="updates_remind"
+                app:defaultValue="24"
+                app:persistent="false"
+                app:entries="@array/update_remind_names"
+                app:entryValues="@array/update_remind_values"
+                app:title="Remind me about a new version"
+                app:summary="%s. Never over a doorbell pop-up."
                 app:iconSpaceReserved="false" />
             <Preference app:key="updates_check" app:title="Check for updates now" app:iconSpaceReserved="false" />
             <Preference app:key="updates_permission" app:title="Allow installing updates" app:iconSpaceReserved="false" />
