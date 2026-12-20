@@ -111,8 +111,14 @@ class Settings(context: Context) {
         return enumValues<T>().firstOrNull { it.name.equals(raw, ignoreCase = true) } ?: default
     }
 
+    /** True once the first-run setup guide was finished or skipped. */
+    var setupDone: Boolean
+        get() = prefs.getBoolean(KEY_SETUP_DONE, false)
+        set(value) = prefs.edit().putBoolean(KEY_SETUP_DONE, value).apply()
+
     companion object {
         const val KEY_SERVICE_ENABLED = "service_enabled"
+        const val KEY_SETUP_DONE = "setup_done"
         const val KEY_CAMERA = "popup_camera"
         const val KEY_POPUP_SIZE = "popup_size"
         /** Prefix for the settings used when the pop-up wakes the TV. */

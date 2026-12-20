@@ -225,6 +225,7 @@
             app:title="Check and test"
             app:summary="Status, test pop-ups"
             app:iconSpaceReserved="false">
+            <Preference app:key="setup_guide" app:title="@string/setup_again" app:summary="@string/setup_again_summary" app:iconSpaceReserved="false" />
             <Preference app:key="status_service" app:title="Background service" app:iconSpaceReserved="false" />
             <Preference app:key="status_overlay" app:title="Show over other apps" app:iconSpaceReserved="false" />
             <Preference app:key="battery" app:title="Battery and standby" app:iconSpaceReserved="false" />

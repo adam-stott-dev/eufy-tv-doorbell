@@ -16,7 +16,7 @@ Eufy doesn't offer a "Sign in with Eufy" button for other apps, so the app signs
 
 ## Sign in from your phone (easiest)
 
-1. In the app, select **Eufy account**. A QR code appears on the TV.
+1. In the setup guide, select **Sign in** (or later, select **Eufy account** in the app). A QR code appears on the TV.
 2. Scan it with your phone's camera. Your phone must be on the same Wi-Fi as the TV.
 3. Enter your Eufy email, password and country on the page that opens. You can paste from your password manager.
 4. If Eufy emails you a verification code, type it on the TV (or on your phone if the page asks).

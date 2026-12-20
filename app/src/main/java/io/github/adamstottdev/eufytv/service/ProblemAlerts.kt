@@ -18,6 +18,7 @@ import io.github.adamstottdev.eufytv.R
 import io.github.adamstottdev.eufytv.eufy.BridgeState
 import io.github.adamstottdev.eufytv.eufy.EufyConnection
 import io.github.adamstottdev.eufytv.settings.Settings
+import io.github.adamstottdev.eufytv.settings.SetupActivity
 import io.github.adamstottdev.eufytv.settings.SignInActivity
 
 /**
@@ -59,6 +60,7 @@ class ProblemAlerts(private val context: Context) {
         if (s.isQuietNow()) return
         if (!(context.getSystemService(Context.POWER_SERVICE) as PowerManager).isInteractive) return
         if (problem.needsSignIn && SignInActivity.isVisible) return // they're already fixing it
+        if (SetupActivity.isVisible) return // the setup guide is showing them what's missing
         Log.w(TAG, "Problem: ${problem.message}")
         show(problem.message, error = true)
         lastShownAt = now

@@ -64,6 +64,7 @@ Used when the TV is on, including while the screensaver is showing.
 
 | Setting | What it does |
 |---|---|
+| Setup guide | Runs the first-run guide again: Eufy sign-in and each permission, with a button for each. |
 | Background service, Show over other apps, Battery and standby | Whether each is set up. |
 | Show a test pop-up | Shows your camera live, with your current settings. |
 | Show a test pop-up in 15 seconds | Time to open another app, start the screensaver or put the TV to sleep first. |
