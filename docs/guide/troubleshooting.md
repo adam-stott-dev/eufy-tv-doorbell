@@ -16,11 +16,11 @@ When something stops the pop-ups working, a red message appears on screen and re
 | Eufy needs you to sign in again | Open the app and finish signing in, usually with a code Eufy emailed you. |
 | Can't connect to Eufy | Check the TV's internet connection. The app keeps trying by itself. |
 | Isn't receiving doorbell events | The app restarts the event connection by itself after a few minutes, then less often. If the message keeps coming back for hours, sign out and in again. |
-| Isn't allowed to show over other apps | Run the `appops` command in [Install](install.md#3-let-it-show-over-other-apps). |
+| Isn't allowed to show over other apps | Run the `appops` command in [Install](install.md#show-over-other-apps). |
 
 ## The pop-up is late or missing after the TV has been asleep
 
-- Run the battery command in [Install](install.md#4-keep-it-fast-after-standby-optional).
+- Run the battery command in [Install](install.md#stay-fast-after-standby).
 - Check **Advanced > Stay connected while the TV sleeps** is on.
 - On a SHIELD, **Settings > Device Preferences > Power > Sleep** settings can also matter.
 

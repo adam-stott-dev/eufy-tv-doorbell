@@ -21,26 +21,12 @@ A lightweight background app for Android TV. When your Eufy doorbell rings, or a
 
 1. Download the latest `eufy-tv-doorbell-*.apk` from [Releases](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases).
 2. Install it on the TV: `adb install -r eufy-tv-doorbell-*.apk` (or with an app like Downloader).
-3. Let it show over other apps. Android TV has no screen for this, so run once from a computer:
+3. Open **Eufy TV Doorbell** from the apps row. A setup guide walks you through signing in to Eufy and allowing what the app needs, with a button for each step.
+4. Some TVs, including the SHIELD, have no settings screen for **Show over other apps**, so no button can turn it on. The guide says when, and shows the command to run once from a computer:
    ```
    adb shell appops set io.github.adamstottdev.eufytv SYSTEM_ALERT_WINDOW allow
    ```
-   Don't skip this: without it, Android usually stops the pop-up appearing over other apps.
-4. Optional, for faster pop-ups after the TV has been asleep:
-   ```
-   adb shell dumpsys deviceidle whitelist +io.github.adamstottdev.eufytv
-   ```
-5. Optional, so the TV goes back to sleep after a pop-up that woke it (select **Allow putting the TV to sleep** in the app's settings and turn it on, or run):
-   ```
-   adb shell settings get secure enabled_accessibility_services
-   ```
-   If that prints `null` or nothing, run the two lines below. If it lists other services, add `:io.github.adamstottdev.eufytv/.service.SleepService` to the end of that list instead, or the others get switched off.
-   ```
-   adb shell settings put secure enabled_accessibility_services io.github.adamstottdev.eufytv/.service.SleepService
-   adb shell settings put secure accessibility_enabled 1
-   ```
-   This turns on a small accessibility service that only puts the TV to sleep; it reads nothing on screen. Easier: turn on **Eufy TV Doorbell sleep** in **Settings > Device Preferences > Accessibility**.
-6. Open **Eufy TV Doorbell** from the apps row, choose **Eufy account** and sign in: scan the QR code with your phone and enter your details there (it's one-time, home network only, and encrypted on the phone), or type them on the TV. Then choose your settings.
+   Don't skip this: without it, Android usually stops the pop-up appearing over other apps. The other optional commands are in the [install guide](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/install.html#commands-from-a-computer).
 
 If anything stops the pop-ups working later (Eufy signs you out, a verification code is needed, the connection drops for more than a few minutes), a red message appears on screen and repeats until it's fixed. You can change how often in **Advanced**.
 

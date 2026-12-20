@@ -66,6 +66,10 @@ class SettingsFragment : PreferenceFragmentCompat() {
             Toast.makeText(requireContext(), R.string.test_in_15, Toast.LENGTH_LONG).show()
             true
         }
+        findPreference<Preference>("setup_guide")?.setOnPreferenceClickListener {
+            SetupActivity.start(requireContext())
+            true
+        }
         findPreference<Preference>("battery")?.setOnPreferenceClickListener {
             requestBatteryExemption()
             true

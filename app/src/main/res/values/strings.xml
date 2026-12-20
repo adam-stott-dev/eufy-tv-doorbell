@@ -96,4 +96,49 @@ Sign in to your Eufy account to see your camera here.</string>
     <string name="updates_permission_ok">Allowed</string>
     <string name="updates_permission_missing">Not allowed yet. Select to open settings, or from a computer: %1$s</string>
     <string name="updates_permission_adb">This TV has no settings screen for it. Use the adb command shown here from a computer.</string>
+
+    <!-- First-run setup guide -->
+    <string name="setup_step_of">Step %1$d of %2$d</string>
+    <string name="setup_welcome_title">Welcome to Eufy TV Doorbell</string>
+    <string name="setup_welcome_body">When someone rings your Eufy doorbell, this TV will show its live video for a few seconds.\n\nA few quick steps get it ready: sign in to your Eufy account, then allow what the app needs. Each step has a button that opens the right screen.\n\nSome TVs, including the NVIDIA SHIELD, have no screen for one or two of these. The guide tells you when, and shows a command to run once from a computer instead.</string>
+    <string name="setup_start">Start</string>
+    <string name="setup_later">Set up later</string>
+    <string name="setup_next">Next</string>
+    <string name="setup_skip">Skip</string>
+    <string name="setup_open_settings">Open settings</string>
+    <string name="setup_open_again">Open settings again</string>
+    <string name="setup_allowed">✓  Allowed</string>
+    <string name="setup_not_allowed">Not allowed yet</string>
+    <string name="setup_not_allowed_optional">Not allowed yet (optional)</string>
+    <string name="setup_no_screen">This TV has no settings screen for this, so no button can turn it on. Run this once from a computer on the same network (the guide shows how):</string>
+    <string name="setup_cant_find">Couldn\'t find it, or the screen didn\'t offer it? Run this once from a computer on the same network instead:</string>
+    <string name="setup_adb_help">Scan with your phone for step-by-step help, including how to set up adb. This screen updates by itself once it works.</string>
+    <string name="setup_guide_qr">QR code for the setup help page</string>
+
+    <string name="setup_account_title">Eufy account</string>
+    <string name="setup_account_body">Sign in with the email and password you use in the Eufy Security app. You can scan a QR code and type them on your phone, or use the remote.\n\nIf you sign in to Eufy with Google or Apple, your account has no password: create a second Eufy account with an email and password, and share your doorbell with it from the Eufy app.</string>
+    <string name="setup_account_button">Sign in</string>
+    <string name="setup_account_change">Change account</string>
+    <string name="setup_account_none">Not signed in yet</string>
+
+    <string name="setup_overlay_title">Show over other apps</string>
+    <string name="setup_overlay_body">Lets the doorbell video appear on top of whatever you\'re watching, such as Netflix or YouTube. Without it, Android usually blocks the pop-up while another app is open.\n\nIn the screen that opens, find Eufy TV Doorbell and turn it on, then press Back.</string>
+    <string name="setup_sleep_title">Put the TV back to sleep</string>
+    <string name="setup_sleep_body">If a ring wakes the TV, the app can put it back to sleep when the pop-up closes. Android only allows this through an accessibility service. It only puts the TV to sleep and reads nothing on screen.\n\nIn the screen that opens, select \"Eufy TV Doorbell sleep\" and turn it on, then press Back.</string>
+    <string name="setup_sleep_adb">If you can\'t turn it on there, it can be done from a computer. This command is only shown when no other accessibility service is on, because it replaces them:</string>
+    <string name="setup_battery_title">Stay fast after standby</string>
+    <string name="setup_battery_body">When the TV has been asleep, Android can hold back apps running in the background, so the first ring could be slow. This lets doorbell events through straight away.</string>
+    <string name="setup_updates_title">Install updates</string>
+    <string name="setup_updates_body">The app checks for a new version once a day and offers it on screen. Android needs your OK once before the app can install its own updates.\n\nIn the screen that opens, allow Eufy TV Doorbell to install unknown apps, then press Back.</string>
+
+    <string name="setup_finish_title">All set</string>
+    <string name="setup_finish_body">Show a test pop-up to see how it looks. You can change everything else, and run this guide again, from the app\'s settings.</string>
+    <string name="setup_finish_adb">To turn on what\'s left, run these once from a computer on the same network:</string>
+    <string name="setup_summary_on">on</string>
+    <string name="setup_summary_off">off</string>
+    <string name="setup_summary_off_optional">off (optional)</string>
+    <string name="setup_test">Show a test pop-up</string>
+    <string name="setup_finish">Finish</string>
+    <string name="setup_again">Setup guide</string>
+    <string name="setup_again_summary">Go through sign-in and permissions again</string>
 </resources>

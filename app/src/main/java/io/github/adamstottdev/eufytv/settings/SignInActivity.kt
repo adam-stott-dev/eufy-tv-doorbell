@@ -1,6 +1,5 @@
 package io.github.adamstottdev.eufytv.settings
 
-import android.graphics.Bitmap
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.os.Bundle
@@ -13,9 +12,6 @@ import android.widget.EditText
 import android.widget.ImageView
 import android.widget.TextView
 import androidx.appcompat.app.AppCompatActivity
-import com.google.zxing.BarcodeFormat
-import com.google.zxing.EncodeHintType
-import com.google.zxing.qrcode.QRCodeWriter
 import io.github.adamstottdev.eufytv.R
 import io.github.adamstottdev.eufytv.eufy.AccountStore
 import io.github.adamstottdev.eufytv.eufy.BridgeState
@@ -165,12 +161,6 @@ class SignInActivity : AppCompatActivity() {
         main.removeCallbacks(renewQr)
         phoneServer?.stop()
         phoneServer = null
-    }
-
-    private fun qrBitmap(text: String, size: Int): Bitmap {
-        val m = QRCodeWriter().encode(text, BarcodeFormat.QR_CODE, size, size, mapOf(EncodeHintType.MARGIN to 1))
-        val px = IntArray(size * size) { i -> if (m[i % size, i / size]) Color.BLACK else Color.WHITE }
-        return Bitmap.createBitmap(px, size, size, Bitmap.Config.ARGB_8888)
     }
 
     private fun doSubmitCode() {
