@@ -33,7 +33,8 @@ class NodeHostService : Service() {
             Process.killProcess(Process.myPid())
         }
         started = true
-        Thread({ startNode(port, token) }, "NodeStarter").start()
+        // 32-bit Node runs on this thread, so give it the stack size of a normal main thread.
+        Thread(null, { startNode(port, token) }, "NodeStarter", 8L * 1024 * 1024).start()
         return Binder()
     }
 
@@ -52,16 +53,23 @@ class NodeHostService : Service() {
         try {
             val entry = installBridge()
             rotateLog()
+            val env = mapOf(
+                "BRIDGE_PORT" to port.toString(),
+                "BRIDGE_TOKEN" to token,
+                "TZ" to TimeZone.getDefault().id,
+            )
+            if (!Process.is64Bit()) {
+                Log.i(TAG, "Starting 32-bit Node.js")
+                val code = Node32.start(entry, logFile(), env)
+                fail(if (code == -1) "Could not start Node.js" else "Node.js stopped")
+                return
+            }
             val runtime = NodeRuntime.getInstance(this)
             val result = runtime.start(
                 NodeRuntimeOptions(
                     appEntry = entry.absolutePath,
                     cwd = entry.parentFile!!.absolutePath,
-                    env = mapOf(
-                        "BRIDGE_PORT" to port.toString(),
-                        "BRIDGE_TOKEN" to token,
-                        "TZ" to TimeZone.getDefault().id,
-                    ),
+                    env = env,
                 )
             )
             if (!result.ok) {
@@ -116,9 +124,11 @@ class NodeHostService : Service() {
         for (child in children) copyAssets("$path/$child", File(dest, child))
     }
 
+    private fun logFile() = File(filesDir, "node-bridge/node_bridge.log")
+
     /** Node's output goes to a log file; keep it from growing without limit. */
     private fun rotateLog() {
-        val log = File(filesDir, "node-bridge/node_bridge.log")
+        val log = logFile()
         if (log.length() > 1_000_000) {
             log.renameTo(File(log.parentFile, "node_bridge.old.log"))
         }

@@ -20,7 +20,7 @@ A lightweight background app for Android TV. When your Eufy doorbell rings, or a
 
 > **Status: early.** Tested on an NVIDIA SHIELD TV with a Eufy Video Doorbell E340 and HomeBase S380. See the [plan](docs/PLAN.md).
 >
-> Needs a 64-bit ARM TV box (arm64-v8a), such as the SHIELD TV. Many cheaper boxes and the Chromecast with Google TV run 32-bit Android and can't install it. Check first with `adb shell getprop ro.product.cpu.abi`: it must say `arm64-v8a`.
+> Works on 64-bit and 32-bit ARM TV boxes with Android 8.0 or later, from the same APK. 32-bit support is new and has not been tested on a 32-bit box yet: if you try one, please [say how it went](https://github.com/adam-stott-dev/eufy-tv-doorbell/issues).
 
 ## Features
 
