@@ -17,6 +17,7 @@ node_modules/
 # Android / Gradle
 .gradle/
 build/
+.cxx/
 .idea/
 *.iml
 .DS_Store

@@ -1,3 +1,8 @@
+import java.io.OutputStream
+import java.net.URI
+import java.security.DigestInputStream
+import java.security.MessageDigest
+
 plugins {
     id("com.android.application")
     id("org.jetbrains.kotlin.android")
@@ -16,8 +21,22 @@ android {
         targetSdk = 35
         versionCode = buildNumber
         versionName = "0.1.$buildNumber"
-        // The embedded Node.js runtime is only built for 64-bit ARM (SHIELD and most current TV boxes).
-        ndk { abiFilters += "arm64-v8a" }
+        // One APK for 64-bit ARM (SHIELD) and 32-bit ARM (many cheaper boxes, Chromecast with Google TV).
+        ndk { abiFilters += listOf("arm64-v8a", "armeabi-v7a") }
+        // Starts Node.js on 32-bit ARM; the node-bridge library does it on 64-bit.
+        externalNativeBuild {
+            cmake {
+                abiFilters += "armeabi-v7a"
+                arguments += "-DANDROID_STL=c++_shared"
+            }
+        }
+    }
+
+    externalNativeBuild {
+        cmake {
+            path = file("src/main/cpp/CMakeLists.txt")
+            version = "3.22.1"
+        }
     }
 
     // The Node runtime is loaded from the app's native library folder, so keep libraries as real files.
@@ -26,6 +45,7 @@ android {
     }
 
     sourceSets["main"].assets.srcDir(layout.buildDirectory.dir("generated/bridge"))
+    sourceSets["main"].jniLibs.srcDir(layout.buildDirectory.dir("generated/node32"))
 
     signingConfigs {
         create("release") {
@@ -80,6 +100,36 @@ val bundleBridge by tasks.registering(Exec::class) {
     commandLine(shell + "npm ci --no-audit --no-fund && node build.mjs \"${outDir.get().asFile.absolutePath}\"")
 }
 tasks.named("preBuild") { dependsOn(bundleBridge) }
+
+// Node.js for 32-bit ARM, from the nodejs-mobile project's npm package. MIT licensed.
+// Its last release is Node 18; no newer Node has been published for 32-bit Android.
+val fetchNode32 by tasks.registering {
+    val url = "https://registry.npmjs.org/nodejs-mobile-react-native/-/nodejs-mobile-react-native-18.20.4.tgz"
+    val sha256 = "abd4b954dc69ddedb57c1e44906e84ffe7cbb21674faf43c85fa60257122bd12"
+    val archive = layout.buildDirectory.file("downloads/nodejs-mobile-18.20.4.tgz")
+    val outDir = layout.buildDirectory.dir("generated/node32")
+    inputs.property("sha256", sha256)
+    outputs.dir(outDir)
+    doLast {
+        val file = archive.get().asFile
+        fun checksum() = MessageDigest.getInstance("SHA-256").let { md ->
+            file.inputStream().use { DigestInputStream(it, md).copyTo(OutputStream.nullOutputStream()) }
+            md.digest().joinToString("") { "%02x".format(it) }
+        }
+        if (!file.exists() || checksum() != sha256) {
+            file.parentFile.mkdirs()
+            URI(url).toURL().openStream().use { input -> file.outputStream().use { input.copyTo(it) } }
+            check(checksum() == sha256) { "The Node.js download doesn't match its checksum: $url" }
+        }
+        copy {
+            from(tarTree(file)) { include("package/android/libnode/bin/armeabi-v7a/libnode.so") }
+            into(outDir)
+            eachFile { path = "armeabi-v7a/$name" }
+            includeEmptyDirs = false
+        }
+    }
+}
+tasks.named("preBuild") { dependsOn(fetchNode32) }
 
 dependencies {
     // Node.js for Android (in-process, arm64) and its loader. MIT licensed.

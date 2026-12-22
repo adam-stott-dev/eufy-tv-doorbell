@@ -8,7 +8,7 @@ order: 1
 
 ## What you need
 
-- An Android TV or Google TV box running Android 8.0 or later. The app is built for 64-bit ARM (arm64-v8a), such as the NVIDIA SHIELD TV. Many cheaper boxes and the Chromecast with Google TV run 32-bit Android and can't install it. To check, run `adb shell getprop ro.product.cpu.abi`: it must say `arm64-v8a`.
+- An Android TV or Google TV box running Android 8.0 or later. The same APK works on 64-bit ARM boxes, such as the NVIDIA SHIELD TV, and on 32-bit ARM ones, such as the Chromecast with Google TV and many cheaper boxes. 32-bit support is new and has not been tested on a 32-bit box yet, so please [report any problem](https://github.com/adam-stott-dev/eufy-tv-doorbell/issues). Boxes with an Intel or AMD processor aren't supported.
 - A Eufy doorbell or camera that works in the Eufy Security app. It has been tested with a Video Doorbell E340 on a HomeBase S380.
 - On some TVs, including the NVIDIA SHIELD, a computer with [adb](https://developer.android.com/tools/releases/platform-tools) for one or two one-off commands. The app's setup guide tells you if your TV needs them.
 

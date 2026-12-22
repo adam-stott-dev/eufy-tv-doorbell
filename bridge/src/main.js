@@ -47,6 +47,21 @@ if (typeof globalThis.Intl === "undefined") {
     globalThis.Intl = { DateTimeFormat, ListFormat, NumberFormat, Collator };
 }
 
+// 32-bit TV boxes run Node 18, which doesn't have this yet (added in Node 20.3).
+if (typeof AbortSignal.any !== "function") {
+    AbortSignal.any = (signals) => {
+        const controller = new AbortController();
+        for (const signal of signals) {
+            if (signal.aborted) {
+                controller.abort(signal.reason);
+                break;
+            }
+            signal.addEventListener("abort", () => controller.abort(signal.reason), { once: true, signal: controller.signal });
+        }
+        return controller.signal;
+    };
+}
+
 const net = require("net");
 const fs = require("fs");
 const { EufySecurity, P2PConnectionType, VideoCodec, AudioCodec } = require("eufy-security-client");

@@ -15,7 +15,8 @@ await build({
     outfile: join(out, "main.js"),
     bundle: true,
     platform: "node",
-    target: "node24",
+    // 64-bit boxes run Node 24, 32-bit ones Node 18.
+    target: "node18",
     format: "cjs",
     minify: true,
     legalComments: "linked",

@@ -64,6 +64,7 @@ The app needs the protocol logic from eufy-security-client (cloud login with enc
 
 1. **Embed a Node.js runtime (recommended).** Bundle the library and a small bridge script into one JS file (esbuild) and run it with a Node binary packaged in the APK. Keeps us on the maintained upstream library, so protocol fixes arrive by bumping a version.
    - `nodejs-mobile` is the usual way to do this, but its latest release is Node 18, and the library now needs Node 20+. So we will most likely build Node 22/24 for Android with the NDK in CI (once, cached), ship it as `libnode.so` in `jniLibs` and run it as a child process from the service. Adds roughly 25–35 MB to the APK.
+   - 32-bit ARM boxes: no Node 20+ has been published for 32-bit Android, so these run `nodejs-mobile`'s Node 18 instead, with the bridge bundled to run on both. The same APK carries both runtimes (about 15 MB more). Node 18 no longer gets security fixes, and a future eufy-security-client may stop working on it; building a newer Node for 32-bit ourselves is the way out if that happens.
 2. **Port to Kotlin.** Smaller and lighter, but it means re-implementing login, the push client and the P2P protocol, and following every upstream protocol change by hand. Kept as a fallback if the embedded runtime is too heavy on the SHIELD.
 
 The first test's CPU and memory numbers (low) chose option 1.

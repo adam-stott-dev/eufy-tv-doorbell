@@ -59,12 +59,17 @@ function formatSize(bytes) {
 
 const ANDROID_VERSIONS = { 21: "5.0", 22: "5.1", 23: "6.0", 24: "7.0", 25: "7.1", 26: "8.0", 27: "8.1", 28: "9", 29: "10", 30: "11", 31: "12", 32: "12L", 33: "13", 34: "14", 35: "15", 36: "16" };
 
+function abiText(abis) {
+  const names = { "arm64-v8a": "64-bit ARM", "armeabi-v7a": "32-bit ARM", x86_64: "64-bit Intel/AMD", x86: "32-bit Intel/AMD" };
+  return `${abis.map((a) => names[a] || a).join(" or ")} processor (nearly all TV boxes)`;
+}
+
 function readAppFacts() {
   const gradle = read("app/build.gradle.kts");
   const pick = (re) => gradle.match(re)?.[1];
   const minSdk = Number(pick(/minSdk\s*=\s*(\d+)/));
-  const abis = [...gradle.matchAll(/abiFilters\s*\+?=\s*(?:listOf\()?([^)\n]+)/g)]
-    .flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1]));
+  const abis = [...new Set([...gradle.matchAll(/abiFilters\s*\+?=\s*(?:listOf\()?([^)\n]+)/g)]
+    .flatMap((m) => [...m[1].matchAll(/"([^"]+)"/g)].map((x) => x[1])))];
   return {
     packageName: pick(/applicationId\s*=\s*"([^"]+)"/) || "",
     minSdk,
@@ -300,7 +305,7 @@ function landing(app, releases, docs) {
   const { download, changelog } = releaseBlocks(releases);
   const pkg = app.packageName;
   const req = [`Android TV or Google TV, Android ${app.minAndroid} or later`];
-  if (app.abis.length) req.push(`${app.abis.includes("arm64-v8a") && app.abis.length === 1 ? "64-bit ARM" : app.abis.join(", ")} (such as the SHIELD TV)`);
+  if (app.abis.length) req.push(abiText(app.abis));
   req.push("A Eufy doorbell or camera, signed in with an email and password");
   const guide = docs.filter((d) => d.section === "Guide");
 
