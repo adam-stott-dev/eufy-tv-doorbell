@@ -1,6 +1,20 @@
+<div align="center">
+
+<img src="docs/brand/logo.svg" width="112" alt="Eufy TV Doorbell logo">
+
 # Eufy TV Doorbell
 
-Pop up your Eufy doorbell's live video on Android TV when someone rings or motion is detected.
+**Pop up your Eufy doorbell's live video on Android TV when someone rings or motion is detected.**
+
+[Website](https://adam-stott-dev.github.io/eufy-tv-doorbell/) ·
+[Download](https://github.com/adam-stott-dev/eufy-tv-doorbell/releases/latest) ·
+[Install guide](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/install.html) ·
+[Settings](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/settings.html) ·
+[Troubleshooting](https://adam-stott-dev.github.io/eufy-tv-doorbell/docs/troubleshooting.html)
+
+<img src="docs/screenshots/popup-live.png" width="860" alt="A film playing on the TV, with the doorbell's live video in the top right corner showing a courier holding a parcel.">
+
+</div>
 
 A lightweight background app for Android TV. When your Eufy doorbell rings, or a Eufy camera sees motion, the live view appears on top of whatever is on screen (including the screensaver), then hides itself after a while. No extra hardware: everything runs on the TV box.
 
@@ -16,6 +30,29 @@ A lightweight background app for Android TV. When your Eufy doorbell rings, or a
 - Configurable duration, audio, quiet hours and cooldown.
 - Video stays on your home network (local P2P to the HomeBase).
 - One APK, published automatically on GitHub Releases. Sign in with your Eufy account in the app.
+
+## Screenshots
+
+| | |
+|---|---|
+| ![A small Ringing card in the corner of the TV](docs/screenshots/popup-ringing.png)<br>**Someone rings:** a small card shows while the live video connects. | ![The doorbell's video filling the height of the TV](docs/screenshots/popup-full-screen.png)<br>**Full screen:** the default when the pop-up wakes the TV. |
+| ![A setup guide step with an adb command and a QR code](docs/screenshots/setup.png)<br>**Setup guide:** one step at a time, with the command to run if the TV has no screen for it. | ![The sign-in screen with a QR code](docs/screenshots/sign-in.png)<br>**Sign in:** scan the code to type on your phone, or use the remote. |
+| ![The main settings screen](docs/screenshots/settings.png)<br>**Settings:** the essentials on one screen. | ![Pop-up style, size, position, time and sound settings](docs/screenshots/settings-tv-on.png)<br>**Your size, your corner:** style, size, position, time and sound. |
+
+<table>
+<tr>
+<td align="center"><img src="docs/screenshots/phone-sign-in-light.png" width="200" alt="The phone sign-in page in light mode"><br><b>Phone sign-in</b>, light</td>
+<td align="center"><img src="docs/screenshots/phone-sign-in-dark.png" width="200" alt="The phone sign-in page in dark mode"><br><b>Phone sign-in</b>, dark</td>
+<td align="center"><img src="docs/screenshots/website-phone.jpg" width="200" alt="The website on a phone in dark mode"><br><b>Website</b> on a phone</td>
+</tr>
+</table>
+
+| | |
+|---|---|
+| ![The website in light mode](docs/screenshots/website-light.jpg)<br>**Website**, light | ![The website in dark mode](docs/screenshots/website-dark.jpg)<br>**Website**, dark |
+| ![The settings page of the documentation](docs/screenshots/website-docs.jpg)<br>**Documentation** | |
+
+The screenshots use sample data: the account and cameras are made up, and the film and camera picture are drawn artwork. The app's screens are rendered from its own code.
 
 ## Install
 

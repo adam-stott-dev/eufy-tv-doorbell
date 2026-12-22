@@ -21,6 +21,8 @@ Eufy doesn't offer a "Sign in with Eufy" button for other apps, so the app signs
 3. Enter your Eufy email, password and country on the page that opens. You can paste from your password manager.
 4. If Eufy emails you a verification code, type it on the TV (or on your phone if the page asks).
 
+![The app's sign-in screen on the TV, with a QR code on the left and boxes for email, password and country on the right.](../screenshots/sign-in.png)
+
 The page only works on your home network, works once, and closes after 5 minutes. Your details are encrypted on your phone with a one-time key from the QR code before they're sent to the TV.
 
 ## Sign in with the remote

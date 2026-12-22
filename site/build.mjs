@@ -3,13 +3,14 @@
 // Everything that can change with the app is read from the repository at build time:
 //   - user guide pages from docs/guide/*.md, plus docs/PLAN.md
 //   - package name, minimum Android version and CPU types from app/build.gradle.kts
+//   - the logo from docs/brand and the screenshots from docs/screenshots
 //   - the latest releases (version, APK, changelog) from the GitHub API
 // The landing page also refreshes the release details in the browser, so a new
 // release shows up even before the site is rebuilt.
 //
 // Usage: node build.mjs            (set GITHUB_TOKEN to avoid API rate limits)
 
-import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSync, existsSync } from "node:fs";
+import { readFileSync, writeFileSync, mkdirSync, rmSync, readdirSync, copyFileSync, cpSync, existsSync } from "node:fs";
 import { execSync } from "node:child_process";
 import { dirname, join, resolve, basename, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -187,8 +188,13 @@ function layout({ title, description, depth, active, body, extraHead = "" }) {
 <meta property="og:title" content="${esc(title)}">
 <meta property="og:description" content="${esc(description)}">
 <meta property="og:type" content="website">
+<meta property="og:image" content="${siteUrl}social-preview.png">
+<meta property="og:image:width" content="1280">
+<meta property="og:image:height" content="640">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="color-scheme" content="light dark">
 <link rel="icon" href="${up}icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="${up}apple-touch-icon.png">
 <link rel="stylesheet" href="${up}style.css">
 ${extraHead}</head>
 <body>
@@ -265,6 +271,16 @@ function docsIndex(docs) {
 
 // ---------- landing page ----------
 
+// Shown on the landing page, from docs/screenshots.
+const SCREENSHOTS = [
+  ["popup-ringing.png", "Someone rings", "A small card shows straight away while the live video connects."],
+  ["popup-full-screen.png", "Full screen", "Use the whole screen instead, with separate choices for when the pop-up wakes the TV."],
+  ["setup.png", "Guided setup", "A step for each thing the app needs, with the command to run when the TV has no screen for it."],
+  ["sign-in.png", "Sign in from your phone", "Scan the code and type your details on your phone, or use the remote."],
+  ["settings.png", "Settings", "The essentials on one screen, with everything else a menu away."],
+  ["settings-tv-on.png", "Your size, your corner", "Style, size, position, time on screen and sound."],
+];
+
 function releaseBlocks(releases) {
   const latest = releases.find((r) => r.apk) || releases[0];
   const download = latest?.apk
@@ -312,28 +328,31 @@ function landing(app, releases, docs) {
       </div>
       <p class="release-line"><span id="release-version">${esc(download.version)}</span> · <span id="release-meta">${esc(download.meta)}</span></p>
     </div>
-    <div class="hero-art" aria-hidden="true">
-      <div class="tv">
-        <div class="screen">
-          <div class="scene"></div>
-          <div class="pip">
-            <div class="pip-video"><div class="person"></div></div>
-            <div class="pip-label"><span class="dot"></span>Front door · now</div>
-          </div>
-        </div>
-      </div>
-      <div class="tv-stand"></div>
-    </div>
+    <figure class="hero-shot">
+      <img src="screenshots/popup-live.png" width="1920" height="1080" alt="A film playing on the TV, with the doorbell's live video in the top right corner showing a courier holding a parcel.">
+      <figcaption>The pop-up at its default size. The film and camera picture are sample artwork.</figcaption>
+    </figure>
   </div>
 </section>
 
 <section class="wrap features" aria-label="Features">
   <div class="feature"><h3>Over everything</h3><p>Shows on top of Netflix, YouTube, live TV, the home screen and the screensaver. It can wake the TV, too.</p></div>
   <div class="feature"><h3>Fast and local</h3><p>Video goes straight from your HomeBase to the TV over your home network. On a SHIELD TV it starts in under a second.</p></div>
-  <div class="feature"><h3>Ring, motion or person</h3><p>Choose which cameras and which events pop up, with quiet hours and a wait between motion pop-ups.</p></div>
+  <div class="feature"><h3>Ring, motion or person</h3><p>Choose the camera and which events pop up, with quiet hours and a wait between motion pop-ups.</p></div>
   <div class="feature"><h3>Your way</h3><p>Picture-in-picture in any corner and size, or full screen. Set how long it stays up and when it plays sound.</p></div>
   <div class="feature"><h3>Tells you when it can't</h3><p>If Eufy signs you out or the connection drops, a message appears on screen until it's fixed, so you never miss the door silently.</p></div>
   <div class="feature"><h3>Light</h3><p>A small background service: a few percent of one CPU core and about 95 MB of memory on a SHIELD TV.</p></div>
+</section>
+
+<section class="wrap shots" id="screenshots">
+  <h2>What it looks like</h2>
+  <div class="shot-grid">${SCREENSHOTS.map(([file, title, caption]) => `
+    <figure class="shot">
+      <a href="screenshots/${file}"><img src="screenshots/${file}" width="1920" height="1080" loading="lazy" alt="${esc(title)}"></a>
+      <figcaption><strong>${esc(title)}</strong><span>${esc(caption)}</span></figcaption>
+    </figure>`).join("")}
+  </div>
+  <p class="muted">These are the app's real screens, with a sample account, sample cameras and sample artwork in place of the film and camera picture.</p>
 </section>
 
 <section class="band" id="download">
@@ -441,6 +460,9 @@ for (const d of docs) write(`docs/${d.slug}.html`, docPage(d, docs, makeMarkdown
 write("download/index.html", downloadPage(releases));
 write("releases.json", JSON.stringify({ built: new Date().toISOString(), app, releases }, null, 2));
 write(".nojekyll", "");
-for (const f of ["style.css", "app.js", "icon.svg"]) copyFileSync(join(here, "static", f), join(out, f));
+for (const f of ["style.css", "app.js"]) copyFileSync(join(here, "static", f), join(out, f));
+copyFileSync(join(root, "docs/brand/logo.svg"), join(out, "icon.svg"));
+for (const f of ["apple-touch-icon.png", "social-preview.png"]) copyFileSync(join(root, "docs/brand", f), join(out, f));
+cpSync(join(root, "docs/screenshots"), join(out, "screenshots"), { recursive: true });
 
 console.log(`Built ${docs.length} docs pages, ${releases.length} releases, package ${app.packageName}, Android ${app.minAndroid}+ → ${relative(root, out)}`);

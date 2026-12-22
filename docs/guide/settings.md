@@ -8,6 +8,8 @@ order: 3
 
 Open **Eufy TV Doorbell** from the apps row. Changes apply straight away. The main screen has the essentials; everything else is in the menus below it. Press Back to leave a menu.
 
+![The app's main settings screen, with a sample account.](../screenshots/settings.png)
+
 ## Main screen
 
 | Setting | What it does |
@@ -34,6 +36,8 @@ If something stops the pop-ups working, a red **Problem** line appears at the to
 ## When the TV is on
 
 Used when the TV is on, including while the screensaver is showing.
+
+![The When the TV is on menu, with style, size, position, time and sound.](../screenshots/settings-tv-on.png)
 
 | Setting | Default | What it does |
 |---|---|---|
