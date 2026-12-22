@@ -42,6 +42,8 @@ Open **Eufy TV Doorbell** from the apps row. The first time, a setup guide walks
 
 **Some TVs have no settings screen for a step**, so no button in any app can turn it on. The NVIDIA SHIELD is one of them for **Show over other apps** and usually for **Stay fast after standby**. When that happens the guide says so, and shows the command to run once from a computer (see [Commands from a computer](#commands-from-a-computer)) and a QR code that opens this page on your phone. The guide notices by itself when the command has worked.
 
+![The setup guide on a TV with no settings screen for Show over other apps, showing the adb command and a QR code.](../screenshots/setup.png)
+
 The last screen shows what's on and off, lists any commands still to run, and has a **Show a test pop-up** button. You can run the guide again any time from **Check and test > Setup guide**.
 
 The app starts by itself when the TV turns on, so you only need to open it again to change settings.
